@@ -1,0 +1,133 @@
+# SPDX-FileCopyrightText: 2018 Kattni Rembor for Adafruit Industries
+#
+# SPDX-License-Identifier: MIT
+
+"""CircuitPython Essentials NeoPixel example"""
+import time
+import board
+from rainbowio import colorwheel
+import neopixel
+import digitalio
+
+# ** Change this value to connnect the DIN wire to a different pin on the Pico
+pixel_pin = board.GP22
+
+# ** Change this number to be the number of LEDs on your strips
+num_pixels = 10
+
+# This line initialized the library used to control the neopixel strip
+pixels = neopixel.NeoPixel(pixel_pin, num_pixels, brightness=0.3, auto_write=False)
+
+# Different colors are made by mixing different amounts of
+# Red, Green and Blue light.  The color wheel for light
+# is different from mixing paint!
+#
+# Here are some RGB values for some common colors.
+# 0 == LED off and 255 == full brightness
+RED    = (255,   0,   0) # 100% red,   0% green, 0% blue
+GREEN  = (  0, 255,   0) #   0% red, 100% green, 0% blue
+BLUE   = (  0,   0, 255) # 100% blue
+CYAN   = (  0, 255, 255) #   0% red, 100% green, 100% blue
+YELLOW = (255, 150,   0) # 100% red,  55% green, 0% blue
+WHITE  = (100, 100, 100) # 100% of all colors
+BLACK  = (  0,   0,   0) # 0% of all colors (turns the LED off)
+PINK   = (255, 25, 50)
+
+# ** Can you figure out the values for these colors?
+#LIGHTBLUE = (?, ?, ?)
+#LIGHTPINK = (?, ?, ?)
+#ORANGE = (?, ?, ?)
+#CYAN = (?, ?, ?)
+#PURPLE = (?, ?, ?)
+#MAGENTA = (?, ?, ?)
+
+# ** Make your own colors and see what happens!
+#MYCOLOR1 = (?, ?, ?)
+#MYCOLOR2 = (?, ?, ?)
+#MYCOLOR3 = (?, ?, ?)
+#MYCOLOR4 = (?, ?, ?)
+
+# *****************************************************************************
+# ** This is an example function that you can use to make different patterns.
+# ** Skip down to "while True:" below to start making your changes to the code
+# *****************************************************************************
+#defines the button hardware
+button = digitalio.DigitalInOut(board.GP2)
+button.direction = digitalio.Direction.INPUT
+button.pull = digitalio.Pull.UP
+
+mode = 0
+last_button_state = True  # pull-up means default is True
+
+ #these are example patterns that you can start from
+def blinking_blue_pink():
+    pixels.fill(BLUE)
+    pixels.show()
+    time.sleep(.25)
+    pixels.fill(PINK)
+    pixels.show()
+    time.sleep(.25)
+    
+def yellow_chaser():
+    for i in range(num_pixels):
+        if i % 2 == 0:
+            pixels[i] = YELLOW
+            pixels.show()
+            time.sleep(.25)
+            pixels.fill(BLACK)
+            pixels.show()
+            
+def individual_colors():
+    pixels[0] = RED
+    pixels[1] = BLUE
+    pixels[2] = GREEN
+    pixels[3] = BLACK
+    pixels[4] = WHITE
+    pixels.show()
+    time.sleep(.5)
+    
+
+            
+
+
+while True:
+
+#this code toggles between modes
+    
+    current_state = button.value
+
+    if mode == 0:
+        print("Mode 0 behavior")
+        individual_colors()
+    elif mode == 1:
+        print("Mode 1 behavior")
+        yellow_chaser()
+    elif mode == 2:
+        print("Mode 2 behavior")
+    elif mode == 3:
+        print("Mode 3 behavior")
+    elif mode == 4:
+        print("Mode 4 behavior")
+    elif mode == 5:
+        print("Mode 5 behavior")
+
+    # Detect button press and switch mode press
+    if last_button_state and not current_state:
+        mode += 1
+        pixels.fill(BLACK)
+        pixels.show()
+        if mode > 5:
+            mode = 0
+        print("Switched to mode:", mode)
+        time.sleep(0.2)  # debounce
+
+    last_button_state = current_state
+
+
+
+    time.sleep(0.1)
+
+    
+
+    
+
