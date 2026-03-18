@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2018 Kattni Rembor for Adafruit Industries
+#
+# SPDX-License-Identifier: MIT
+
+"""CircuitPython Essentials NeoPixel example"""
+import time
+import board
+import neopixel
+import digitalio
+
+# ** Change this value to connnect the DIN wire to a different pin on the Pico
+pixel_pin = board.GP22
+
+# ** Change this number to be the number of LEDs on your strips
+num_pixels = 10
+
+# This line initialized the library used to control the neopixel strip
+pixels = neopixel.NeoPixel(pixel_pin, num_pixels, brightness=0.3, auto_write=False)
+
+# Different colors are made by mixing different amounts of
+# Red, Green and Blue light.  The color wheel for light
+# is different from mixing paint!
+#
+# Here are some RGB values for some common colors.
+# 0 == LED off and 255 == full brightness
+RED    = (255,   0,   0) # 100% red,   0% green, 0% blue
+GREEN  = (  0, 255,   0) #   0% red, 100% green, 0% blue
+BLUE   = (  0,   0, 255) # 100% blue
+CYAN   = (  0, 255, 255) #   0% red, 100% green, 100% blue
+YELLOW = (255, 150,   0) # 100% red,  55% green, 0% blue
+WHITE  = (100, 100, 100) # 100% of all colors
+BLACK  = (  0,   0,   0) # 0% of all colors (turns the LED off)
+PINK   = (255, 25, 50)
+
+# ** Can you figure out the values for these colors?
+#LIGHTBLUE = (?, ?, ?)
+#LIGHTPINK = (?, ?, ?)
+#ORANGE = (?, ?, ?)
+#CYAN = (?, ?, ?)
+#PURPLE = (?, ?, ?)
+#MAGENTA = (?, ?, ?)
+
+# ** Make your own colors and see what happens!
+#MYCOLOR1 = (?, ?, ?)
+#MYCOLOR2 = (?, ?, ?)
+#MYCOLOR3 = (?, ?, ?)
+#MYCOLOR4 = (?, ?, ?)
+
+# *****************************************************************************
+# ** This is an example function that you can use to make different patterns.
+# ** Skip down to "while True:" below to start making your changes to the code
+# *****************************************************************************
+#defines the button hardware
+button = digitalio.DigitalInOut(board.GP2)
+button.direction = digitalio.Direction.INPUT
+button.pull = digitalio.Pull.UP
+     
+while True:
+
+#individual LED Colors
+    pixels[0] = RED
+    pixels[1] = BLUE
+    pixels[2] = GREEN
+    pixels[3] = BLACK
+    pixels[4] = WHITE
+    pixels.show()
+    time.sleep(3)
+    
+#whole strip does something
+    
+    pixels.fill(BLUE)
+    pixels.show()
+    time.sleep(1)
+    pixels.fill(PINK)
+    pixels.show()
+    time.sleep(1)
+    
+#chaser starter
+    for i in range (num_pixels):
+        pixels[i] = BLUE
+        pixels.show()
+        time.sleep(.25)
+        
+#fade starter        
+    for i in range(255):
+        pixels.fill((255,50,i))
+        pixels.show()
+        time.sleep(.03)
+        
+        
+
+
+
+
+    
+
+    
+
+
